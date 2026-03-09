@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Admin – Baiyo Bakery</title>
+<!-- No index for search engines -->
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#fdf9f5;--cream-dark:#f5ede1;--warm-nude:#e8d5c0;
+  --dusty-rose:#d4a5a5;--rose-deep:#b87070;
+  --sage-dark:#7a9270;--brown:#6b4f3a;--brown-light:#8a6f58;--brown-dark:#3d2a1e;
+  --text:#4a3728;--text-light:#8a7060;
+}
+body{font-family:'DM Sans',sans-serif;background:#f8f3ee;color:var(--text)}
+
+/* LOGIN */
+#login-view{min-height:100vh;background:linear-gradient(160deg,#fdf9f5,#f5ede1);display:flex;align-items:center;justify-content:center}
+.login-box{background:#fff;padding:52px 48px;width:420px;box-shadow:0 24px 80px rgba(107,79,58,.12);border:1px solid rgba(212,165,165,.2)}
+.lb-icon{font-size:44px;text-align:center;margin-bottom:12px}
+.lb-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--brown-dark);text-align:center}
+.lb-sub{font-size:11px;color:var(--rose-deep);letter-spacing:3px;text-transform:uppercase;text-align:center;margin-top:4px;margin-bottom:36px}
+.fl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brown-light);display:block;margin-bottom:8px}
+.fi{width:100%;padding:12px 16px;border:1.5px solid rgba(212,165,165,.4);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--cream);outline:none;transition:border .2s}
+.fi:focus{border-color:var(--dusty-rose)}
+.fe{font-size:12px;color:#c4856a;margin-top:8px;display:none}
+.hint-box{margin-top:24px;padding:12px 16px;background:var(--cream);border:1px solid rgba(212,165,165,.2);font-size:12px;color:#9a7060;text-align:center}
+
+/* ADMIN LAYOUT */
+#admin-view{display:none;min-height:100vh;background:#f8f3ee}
+.a-wrap{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--brown-dark);display:flex;flex-direction:column;padding:28px 16px;flex-shrink:0}
+.sb-logo{text-align:center;margin-bottom:36px}
+.sb-logo-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:#fdf9f5}
+.sb-logo-sub{font-size:9px;color:var(--rose-deep);letter-spacing:3px;text-transform:uppercase;margin-top:3px}
+.sb-link{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:13px;color:#c8a090;cursor:pointer;transition:all .2s;border:none;background:transparent;width:100%;text-align:left;border-radius:2px}
+.sb-link:hover{background:rgba(212,165,165,.15);color:#fdf9f5}
+.sb-div{border-top:1px solid rgba(255,255,255,.08);margin:12px 0}
+.main{flex:1;padding:36px 40px;overflow:auto}
+.aheader{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px}
+.aheader h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--brown-dark);margin-bottom:4px}
+.aheader p{font-size:13px;color:var(--brown-light);font-weight:300}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat{background:#fff;padding:20px 22px;border:1px solid rgba(212,165,165,.18)}
+.stat .si{font-size:22px;margin-bottom:8px}
+.stat .sn{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--brown-dark)}
+.stat .sl{font-size:11px;color:#9a7060;letter-spacing:1px;text-transform:uppercase}
+
+/* FILTERS */
+.afilters{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.afbtn{padding:7px 18px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:1.5px solid rgba(212,165,165,.35);background:transparent;color:var(--brown-light);transition:all .2s}
+.afbtn.active{background:var(--brown);border-color:var(--brown);color:#fff}
+
+/* PROD LIST */
+.prod-list{display:flex;flex-direction:column;gap:10px}
+.prod-row{background:#fff;border:1px solid rgba(212,165,165,.18);transition:all .2s;display:grid;grid-template-columns:72px 1fr auto auto auto auto;align-items:center;gap:16px;padding:16px 20px}
+.prod-row:hover{box-shadow:0 4px 20px rgba(107,79,58,.08);border-color:rgba(212,165,165,.4)}
+.pthumb{width:64px;height:64px;background:linear-gradient(135deg,#f8ede0,#ecd5c0);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden}
+.pthumb img,.pthumb video{width:100%;height:100%;object-fit:cover}
+.pname{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--brown-dark);margin-bottom:2px}
+.pdesc{font-size:12px;color:#9a7060;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.pnote{font-size:11px;color:#b5967a;margin-top:3px;font-style:italic}
+.pprice{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--rose-deep);white-space:nowrap}
+.pcat{font-size:11px;color:var(--brown-light);letter-spacing:1px;text-transform:uppercase;background:#f8f3ee;padding:4px 10px;white-space:nowrap}
+.stock-pill{display:inline-flex;align-items:center;padding:5px 12px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:1.5px solid;transition:all .2s;font-weight:500;white-space:nowrap;background:transparent}
+.pactions{display:flex;gap:6px}
+.ibtn{background:transparent;border:1.5px solid rgba(212,165,165,.3);width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:15px}
+.ibtn:hover{background:#fdf9f5;border-color:var(--dusty-rose)}
+.ibtn.danger:hover{background:#fff0ee;border-color:#c4856a}
+.empty-prod{text-align:center;padding:60px 20px;background:#fff;border:1px dashed rgba(212,165,165,.4)}
+
+/* MODAL */
+.moverlay{position:fixed;inset:0;background:rgba(61,42,30,.6);z-index:900;display:none;align-items:center;justify-content:center;padding:20px}
+.moverlay.open{display:flex}
+.mbox{background:#fff;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.2)}
+.mheader{padding:28px 32px;border-bottom:1px solid rgba(212,165,165,.2);display:flex;justify-content:space-between;align-items:flex-start}
+.mheader h2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--brown-dark)}
+.mheader p{font-size:12px;color:#9a7060;font-weight:300;margin-top:2px}
+.mclose{background:transparent;border:none;font-size:22px;cursor:pointer;color:#9a7060;line-height:1;padding:4px}
+.mbody{padding:28px 32px;display:flex;flex-direction:column;gap:20px}
+
+/* UPLOAD ZONE */
+.uzone{border:2px dashed rgba(212,165,165,.4);background:var(--cream);padding:24px;text-align:center;cursor:pointer;transition:all .2s;min-height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden}
+.uzone.drag{border-color:var(--dusty-rose);background:rgba(212,165,165,.06)}
+.uzone .ui{font-size:32px;margin-bottom:8px}
+.uzone .ut{font-size:13px;color:#9a7060;font-weight:300}
+.uzone .uh{font-size:11px;color:#b5967a;margin-top:4px}
+.preview-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+.preview-wrap img,.preview-wrap video{max-height:130px;max-width:100%;object-fit:contain;border-radius:4px}
+.pclear{position:absolute;top:4px;right:4px;background:#c4856a;color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center}
+.media-type-badge{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;margin-bottom:6px}
+
+/* FORM */
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fgrp{display:flex;flex-direction:column;gap:8px}
+.fgrp textarea{resize:vertical;min-height:80px}
+.mfooter{display:flex;gap:12px;padding-top:8px}
+.mfooter .mcancel{flex:1;padding:13px;background:transparent;border:1.5px solid rgba(212,165,165,.4);font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:1px;cursor:pointer;color:var(--brown-light)}
+.mfooter .msubmit{flex:2;padding:13px;background:var(--brown);color:#fdf9f5;border:none;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.mfooter .msubmit:hover{background:var(--rose-deep)}
+
+/* CONFIRM */
+.cm{text-align:center;padding:40px}
+.cm .cmi{font-size:40px;margin-bottom:16px}
+.cm h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--brown-dark);margin-bottom:10px}
+.cm p{font-size:13px;color:var(--brown-light);line-height:1.6;margin-bottom:28px}
+.cbtn{display:flex;gap:12px}
+
+/* BTN */
+.btn-brown{background:var(--brown);color:var(--cream);border:none;padding:13px 28px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
+.btn-brown:hover{background:var(--rose-deep)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;z-index:999;color:#fff;padding:13px 22px;font-family:'DM Sans',sans-serif;font-size:13px;box-shadow:0 8px 32px rgba(0,0,0,.15);pointer-events:none;transition:all .35s;opacity:0;transform:translateY(12px)}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.success{background:var(--sage-dark)}
+.toast.error{background:#c4856a}
+.toast.info{background:var(--brown-light)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-view">
+  <div class="login-box">
+    <div class="lb-icon">🔐</div>
+    <div class="lb-title">Baiyo Bakery</div>
+    <div class="lb-sub">Admin Panel</div>
+    <div style="margin-bottom:16px">
+      <label class="fl">Password Admin</label>
+      <input class="fi" id="lpass" type="password" placeholder="Masukkan password admin" onkeydown="if(event.key==='Enter')doLogin()" oninput="document.getElementById('lerr').style.display='none'"/>
+      <div class="fe" id="lerr">Password salah. Coba lagi.</div>
+    </div>
+    <button class="btn-brown" style="width:100%;justify-content:center;padding:14px" onclick="doLogin()">Masuk ke Admin Panel</button>
+    <button onclick="window.location.href='index.html'" style="width:100%;padding:12px;background:transparent;color:var(--brown-light);border:none;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;margin-top:8px;text-decoration:underline">← Kembali ke Website</button>
+    <div class="hint-box">💡 Default password: <strong>baiyo2024</strong></div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-view">
+  <div class="a-wrap">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sb-logo">
+        <div style="font-size:30px;margin-bottom:8px">🥐</div>
+        <div class="sb-logo-name">Baiyo Bakery</div>
+        <div class="sb-logo-sub">Admin Panel</div>
+      </div>
+      <button class="sb-link">📦 Produk</button>
+      <div class="sb-div"></div>
+      <button class="sb-link" onclick="window.open('index.html','_blank')">🌐 Lihat Website</button>
+      <button class="sb-link" onclick="logout()">🚪 Keluar</button>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <div class="aheader">
+        <div>
+          <h1>Manajemen Produk</h1>
+          <p id="admin-sub">Memuat...</p>
+        </div>
+        <button class="btn-brown" onclick="openAddModal()"><span style="font-size:16px">+</span> Tambah Produk</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat"><div class="si">📦</div><div class="sn" id="st-total">–</div><div class="sl">Total Produk</div></div>
+        <div class="stat"><div class="si">✅</div><div class="sn" id="st-avail">–</div><div class="sl">Tersedia</div></div>
+        <div class="stat"><div class="si">❌</div><div class="sn" id="st-sold">–</div><div class="sl">Stok Habis</div></div>
+        <div class="stat"><div class="si">🏷️</div><div class="sn" id="st-cats">–</div><div class="sl">Kategori</div></div>
+      </div>
+
+      <!-- Filter -->
+      <div class="afilters" id="afilters">
+        <button class="afbtn active" data-cat="all" onclick="afFilter(this,'all')">📋 Semua</button>
+        <button class="afbtn" data-cat="soes"    onclick="afFilter(this,'soes')">🍮 Soes</button>
+        <button class="afbtn" data-cat="roti"    onclick="afFilter(this,'roti')">🥐 Roti</button>
+        <button class="afbtn" data-cat="kue"     onclick="afFilter(this,'kue')">🍰 Kue</button>
+        <button class="afbtn" data-cat="minuman" onclick="afFilter(this,'minuman')">☕ Minuman</button>
+        <button class="afbtn" data-cat="lainnya" onclick="afFilter(this,'lainnya')">✨ Lainnya</button>
+      </div>
+
+      <!-- List -->
+      <div class="prod-list" id="prod-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="moverlay" id="form-modal">
+  <div class="mbox">
+    <div class="mheader">
+      <div><h2 id="modal-title">Tambah Produk</h2><p>Lengkapi semua informasi produk</p></div>
+      <button class="mclose" onclick="closeModal('form-modal')">✕</button>
+    </div>
+    <div class="mbody">
+      <!-- Upload zone -->
+      <div class="fgrp">
+        <label class="fl">Foto / GIF / Video Pendek</label>
+        <div class="uzone" id="uzone"
+          onclick="document.getElementById('finput').click()"
+          ondragover="event.preventDefault();this.classList.add('drag')"
+          ondragleave="this.classList.remove('drag')"
+          ondrop="handleDrop(event)">
+          <div id="uplaceholder">
+            <div class="ui">📸</div>
+            <div class="ut">Drag & drop atau klik untuk upload</div>
+            <div class="uh">JPG · PNG · WEBP · GIF · MP4 · WEBM</div>
+          </div>
+          <div class="preview-wrap" id="preview-wrap" style="display:none">
+            <div id="preview-container"></div>
+            <button class="pclear" onclick="event.stopPropagation();clearMedia()">✕</button>
+          </div>
+        </div>
+        <input type="file" id="finput" accept="image/*,image/gif,video/mp4,video/webm" style="display:none" onchange="handleFileSelect(this)"/>
+        <div id="media-hint" style="font-size:11px;color:var(--text-light);font-style:italic;margin-top:4px"></div>
+      </div>
+      <!-- Name -->
+      <div class="fgrp">
+        <label class="fl">Nama Produk *</label>
+        <input class="fi" id="f-name" type="text" placeholder="cth: Kue Soes Classic"/>
+      </div>
+      <!-- Desc -->
+      <div class="fgrp">
+        <label class="fl">Deskripsi</label>
+        <textarea class="fi" id="f-desc" rows="3" placeholder="Deskripsi singkat produk..."></textarea>
+      </div>
+      <!-- Price + Cat -->
+      <div class="frow">
+        <div class="fgrp">
+          <label class="fl">Harga (Rp) *</label>
+          <input class="fi" id="f-price" type="number" min="0" placeholder="25000"/>
+        </div>
+        <div class="fgrp">
+          <label class="fl">Kategori</label>
+          <select class="fi" id="f-cat">
+            <option value="soes">🍮 Soes</option>
+            <option value="roti">🥐 Roti</option>
+            <option value="kue">🍰 Kue</option>
+            <option value="minuman">☕ Minuman</option>
+            <option value="lainnya">✨ Lainnya</option>
+          </select>
+        </div>
+      </div>
+      <!-- Stock + Note -->
+      <div class="frow">
+        <div class="fgrp">
+          <label class="fl">Status Stok</label>
+          <select class="fi" id="f-stock">
+            <option value="tersedia">Tersedia</option>
+            <option value="habis">Habis</option>
+            <option value="pre-order">Pre-Order</option>
+            <option value="limited">Limited</option>
+          </select>
+        </div>
+        <div class="fgrp">
+          <label class="fl">Catatan Khusus</label>
+          <input class="fi" id="f-note" type="text" placeholder="cth: Weekend only"/>
+        </div>
+      </div>
+      <!-- GoFood / Shopee links -->
+      <div class="frow">
+        <div class="fgrp">
+          <label class="fl">Link GoFood (opsional)</label>
+          <input class="fi" id="f-gofood" type="url" placeholder="https://gofood.co.id/..."/>
+        </div>
+        <div class="fgrp">
+          <label class="fl">Link ShopeeFood (opsional)</label>
+          <input class="fi" id="f-shopee" type="url" placeholder="https://shopee.co.id/..."/>
+        </div>
+      </div>
+      <div class="mfooter">
+        <button class="mcancel" onclick="closeModal('form-modal')">Batal</button>
+        <button class="msubmit" id="submit-btn" onclick="submitProduct()">+ Tambah Produk</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="moverlay" id="del-modal">
+  <div class="mbox" style="max-width:380px">
+    <div class="cm">
+      <div class="cmi">🗑️</div>
+      <h3>Hapus Produk?</h3>
+      <p>Produk <strong id="del-name"></strong> akan dihapus permanen.</p>
+      <div class="cbtn">
+        <button class="mcancel" style="flex:1;padding:13px;cursor:pointer" onclick="closeModal('del-modal')">Batal</button>
+        <button class="msubmit" style="flex:1;padding:13px;cursor:pointer;background:#c4856a" onclick="confirmDelete()">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY='baiyo_products_v3';
+const ADMIN_PASS='baiyo2024';
+const CAT_EMOJI={soes:'🍮',roti:'🥐',kue:'🍰',minuman:'☕',lainnya:'✨'};
+const STOCK_COLORS={
+  tersedia:   {bg:'#7a927022',color:'#7a9270',border:'#7a927044'},
+  habis:      {bg:'#c4856a22',color:'#c4856a',border:'#c4856a44'},
+  'pre-order':{bg:'#b5967a22',color:'#b5967a',border:'#b5967a44'},
+  limited:    {bg:'#8a6f5822',color:'#8a6f58',border:'#8a6f5844'},
+};
+const STOCK_CYCLE=['tersedia','habis','pre-order','limited'];
+
+const DEFAULT_PRODUCTS=[
+  {id:'1',name:'Kue Soes Classic',    desc:'Choux ringan berisi krim vanilla segar, tekstur sempurna', price:25000,category:'soes',  stock:'tersedia', note:'Best seller harian', image:null,gofood:'',shopee:'',createdAt:1},
+  {id:'2',name:'Soes Cokelat Belgia', desc:'Ganache cokelat belgia premium, intens dan lembut',        price:30000,category:'soes',  stock:'tersedia', note:'Bahan impor',        image:null,gofood:'',shopee:'',createdAt:2},
+  {id:'3',name:'Soes Matcha Kyoto',   desc:'Teh hijau Jepang premium dengan krim lembut',              price:32000,category:'soes',  stock:'tersedia', note:'Weekend only',       image:null,gofood:'',shopee:'',createdAt:3},
+  {id:'4',name:'Croissant Mentega',   desc:'Berlapis-lapis, renyah di luar lembut di dalam',           price:22000,category:'roti',  stock:'tersedia', note:'',                   image:null,gofood:'',shopee:'',createdAt:4},
+  {id:'5',name:'Éclair Karamel Asin', desc:'Éclair panjang dengan glaze karamel asin premium',         price:28000,category:'soes',  stock:'limited',  note:'Limited setiap hari',image:null,gofood:'',shopee:'',createdAt:5},
+  {id:'6',name:'Tart Buah Segar',     desc:'Kulit pastry renyah, custard lembut & buah musiman',       price:35000,category:'kue',   stock:'tersedia', note:'',                   image:null,gofood:'',shopee:'',createdAt:6},
+];
+
+let products=[];
+let editingId=null;
+let pendingMedia=null; // {dataUrl, type: 'image'|'gif'|'video'}
+let deletingId=null;
+let afCat='all';
+
+function saveProducts(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(products))}catch(e){} }
+function loadProducts(){ try{const r=localStorage.getItem(STORAGE_KEY);if(r)return JSON.parse(r)}catch(e){}return null; }
+
+function doLogin(){
+  const pass = document.getElementById('lpass').value;
+  if(pass === ADMIN_PASS){
+    document.getElementById('login-view').style.display = 'none';
+    document.getElementById('admin-view').style.display = 'block';
+    document.body.style.background = '#f8f3ee';
+    products = loadProducts() || DEFAULT_PRODUCTS;
+    renderAdmin();
+  } else {
+    document.getElementById('lerr').style.display = 'block';
+  }
+}
+function logout(){
+  document.getElementById('admin-view').style.display = 'none';
+  document.getElementById('login-view').style.display = 'flex';
+  document.getElementById('lpass').value = '';
+  document.getElementById('lerr').style.display = 'none';
+}
+
+function fmt(n){ return 'Rp '+Number(n).toLocaleString('id-ID'); }
+let _tt;
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast '+type+' show';
+  clearTimeout(_tt); _tt=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+// ── MEDIA UPLOAD ──────────────────────────────────────────
+function detectMediaType(file){
+  if(file.type==='image/gif') return 'gif';
+  if(file.type.startsWith('video/')) return 'video';
+  return 'image';
+}
+
+function setMedia(dataUrl, type){
+  pendingMedia={dataUrl,type};
+  document.getElementById('uplaceholder').style.display='none';
+  const container=document.getElementById('preview-container');
+  if(type==='video'){
+    container.innerHTML=`<video autoplay loop muted playsinline src="${dataUrl}" style="max-height:130px;max-width:100%;object-fit:contain;border-radius:4px"></video>`;
+    document.getElementById('media-hint').textContent='🎬 Video pendek akan looping otomatis di hero banner dan produk';
+  } else if(type==='gif'){
+    container.innerHTML=`<img src="${dataUrl}" style="max-height:130px;max-width:100%;object-fit:contain;border-radius:4px"/>`;
+    document.getElementById('media-hint').textContent='🎞️ GIF animasi akan bergerak di hero banner dan produk';
+  } else {
+    container.innerHTML=`<img src="${dataUrl}" style="max-height:130px;max-width:100%;object-fit:contain;border-radius:4px"/>`;
+    document.getElementById('media-hint').textContent='';
+  }
+  document.getElementById('preview-wrap').style.display='flex';
+}
+
+function clearMedia(){
+  pendingMedia=null;
+  document.getElementById('uplaceholder').style.display='';
+  document.getElementById('preview-wrap').style.display='none';
+  document.getElementById('preview-container').innerHTML='';
+  document.getElementById('media-hint').textContent='';
+  document.getElementById('finput').value='';
+}
+
+function handleFileSelect(input){
+  const file=input.files[0]; if(!file) return;
+  const type=detectMediaType(file);
+  const reader=new FileReader();
+  reader.onload=e=>setMedia(e.target.result,type);
+  reader.readAsDataURL(file);
+}
+
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('uzone').classList.remove('drag');
+  const file=e.dataTransfer.files[0]; if(!file) return;
+  const type=detectMediaType(file);
+  const reader=new FileReader();
+  reader.onload=ev=>setMedia(ev.target.result,type);
+  reader.readAsDataURL(file);
+}
+
+// ── FORM ──────────────────────────────────────────────────
+function openAddModal(){
+  editingId=null; pendingMedia=null; clearMedia();
+  ['f-name','f-desc','f-price','f-note','f-gofood','f-shopee'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-cat').value='soes';
+  document.getElementById('f-stock').value='tersedia';
+  document.getElementById('modal-title').textContent='Tambah Produk Baru';
+  document.getElementById('submit-btn').textContent='+ Tambah Produk';
+  openModal('form-modal');
+}
+
+function openEditModal(id){
+  const p=products.find(x=>x.id===id); if(!p) return;
+  editingId=id;
+  clearMedia();
+  if(p.image) setMedia(p.image, p.mediaType||'image');
+  else pendingMedia=null;
+  document.getElementById('f-name').value=p.name;
+  document.getElementById('f-desc').value=p.desc||'';
+  document.getElementById('f-price').value=p.price;
+  document.getElementById('f-cat').value=p.category;
+  document.getElementById('f-stock').value=p.stock;
+  document.getElementById('f-note').value=p.note||'';
+  document.getElementById('f-gofood').value=p.gofood||'';
+  document.getElementById('f-shopee').value=p.shopee||'';
+  document.getElementById('modal-title').textContent='Edit Produk';
+  document.getElementById('submit-btn').textContent='✓ Simpan Perubahan';
+  openModal('form-modal');
+}
+
+function submitProduct(){
+  const name=document.getElementById('f-name').value.trim();
+  const price=document.getElementById('f-price').value;
+  if(!name||!price){ showToast('Nama dan harga wajib diisi!','error'); return; }
+  const data={
+    name,
+    desc:    document.getElementById('f-desc').value.trim(),
+    price:   Number(price),
+    category:document.getElementById('f-cat').value,
+    stock:   document.getElementById('f-stock').value,
+    note:    document.getElementById('f-note').value.trim(),
+    gofood:  document.getElementById('f-gofood').value.trim(),
+    shopee:  document.getElementById('f-shopee').value.trim(),
+    image:   pendingMedia ? pendingMedia.dataUrl : (editingId ? products.find(x=>x.id===editingId)?.image : null),
+    mediaType: pendingMedia ? pendingMedia.type : (editingId ? products.find(x=>x.id===editingId)?.mediaType : 'image'),
+  };
+  if(editingId){
+    products=products.map(p=>p.id===editingId?{...p,...data}:p);
+    showToast('✓ "'+name+'" berhasil diperbarui');
+  } else {
+    products.unshift({...data,id:Date.now().toString(),createdAt:Date.now()});
+    showToast('✓ "'+name+'" berhasil ditambahkan');
+  }
+  saveProducts();
+  closeModal('form-modal');
+  renderAdmin();
+}
+
+function openDeleteModal(id){
+  const p=products.find(x=>x.id===id); if(!p) return;
+  deletingId=id;
+  document.getElementById('del-name').textContent='"'+p.name+'"';
+  openModal('del-modal');
+}
+function confirmDelete(){
+  products=products.filter(p=>p.id!==deletingId);
+  saveProducts(); closeModal('del-modal');
+  showToast('Produk dihapus','info');
+  renderAdmin();
+}
+
+function toggleStock(id){
+  products=products.map(p=>{
+    if(p.id!==id) return p;
+    const next=STOCK_CYCLE[(STOCK_CYCLE.indexOf(p.stock)+1)%STOCK_CYCLE.length];
+    return{...p,stock:next};
+  });
+  saveProducts(); renderAdmin();
+}
+
+function afFilter(btn,cat){
+  afCat=cat;
+  document.querySelectorAll('.afbtn').forEach(b=>b.classList.toggle('active',b===btn));
+  renderProdList();
+}
+
+function renderAdmin(){
+  document.getElementById('st-total').textContent=products.length;
+  document.getElementById('st-avail').textContent=products.filter(p=>p.stock==='tersedia').length;
+  document.getElementById('st-sold').textContent=products.filter(p=>p.stock==='habis').length;
+  document.getElementById('st-cats').textContent=new Set(products.map(p=>p.category)).size;
+  document.getElementById('admin-sub').textContent=products.length+' produk tersimpan · Klik status stok untuk mengubahnya';
+  renderProdList();
+}
+
+function renderProdList(){
+  const list=afCat==='all'?products:products.filter(p=>p.category===afCat);
+  const wrap=document.getElementById('prod-list');
+  if(!list.length){
+    wrap.innerHTML='<div class="empty-prod"><div style="font-size:40px;margin-bottom:12px">🍮</div><div style="font-size:14px;color:var(--text-light)">Belum ada produk di kategori ini</div></div>';
+    return;
+  }
+  const sc=STOCK_COLORS;
+  wrap.innerHTML=list.map(p=>{
+    const s=sc[p.stock]||sc.tersedia;
+    let thumbHtml;
+    if(p.image){
+      if(p.mediaType==='video'){
+        thumbHtml=`<div class="pthumb"><video autoplay loop muted playsinline src="${p.image}"></video></div>`;
+      } else {
+        thumbHtml=`<div class="pthumb"><img src="${p.image}" alt="${p.name}"/></div>`;
+      }
+    } else {
+      thumbHtml=`<div class="pthumb">${CAT_EMOJI[p.category]||'✨'}</div>`;
+    }
+    const noteHtml=p.note?`<div class="pnote">📌 ${p.note}</div>`:'';
+    const linkBadges=[];
+    if(p.gofood)   linkBadges.push(`<span style="font-size:10px;background:#ee4d2d22;color:#ee4d2d;padding:2px 8px;border:1px solid #ee4d2d44">GoFood ✓</span>`);
+    if(p.shopee)   linkBadges.push(`<span style="font-size:10px;background:#f05d2822;color:#f05d28;padding:2px 8px;border:1px solid #f05d2844">Shopee ✓</span>`);
+    return `<div class="prod-row">
+      ${thumbHtml}
+      <div class="pinfo">
+        <div class="pname">${p.name} ${linkBadges.join(' ')}</div>
+        <div class="pdesc">${p.desc}</div>
+        ${noteHtml}
+      </div>
+      <div class="pprice">${fmt(p.price)}</div>
+      <div class="pcat">${CAT_EMOJI[p.category]||'📋'} ${p.category}</div>
+      <button class="stock-pill" onclick="toggleStock('${p.id}')" style="background:${s.bg};color:${s.color};border-color:${s.border}">${p.stock}</button>
+      <div class="pactions">
+        <button class="ibtn" onclick="openEditModal('${p.id}')" title="Edit">✏️</button>
+        <button class="ibtn danger" onclick="openDeleteModal('${p.id}')" title="Hapus">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.moverlay').forEach(o=>{
+  o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('open'); });
+});
+</script>
+</body>
+</html>

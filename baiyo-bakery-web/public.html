@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Baiyo Bakery – Kue Soes Artisan Ciputat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#fdf9f5;--cream-dark:#f5ede1;--warm-nude:#e8d5c0;
+  --dusty-rose:#d4a5a5;--rose-deep:#b87070;
+  --sage:#9aad8f;--sage-dark:#7a9270;
+  --brown:#6b4f3a;--brown-light:#8a6f58;--brown-dark:#3d2a1e;
+  --text:#4a3728;--text-light:#8a7060;
+  --gofood:#ee4d2d;--shopee:#f05d28;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:600;padding:18px 56px;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+#navbar.scrolled{background:rgba(253,249,245,.97);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(212,165,165,.25)}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-brand .bn{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--brown-dark);line-height:1}
+.nav-brand .bs{font-size:9px;color:var(--rose-deep);letter-spacing:3px;text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--brown);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:var(--rose-deep)}
+.nav-right{display:flex;align-items:center;gap:12px}
+
+/* CART BUTTON in NAV */
+.cart-nav-btn{position:relative;background:transparent;border:1.5px solid var(--warm-nude);padding:9px 16px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--brown);letter-spacing:1px;transition:all .3s;display:flex;align-items:center;gap:6px}
+.cart-nav-btn:hover{background:var(--cream-dark);border-color:var(--dusty-rose)}
+.cart-badge{position:absolute;top:-7px;right:-7px;background:var(--rose-deep);color:#fff;width:20px;height:20px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:all .3s;text-decoration:none}
+.btn-brown{background:var(--brown);color:var(--cream);padding:13px 32px}
+.btn-brown:hover{background:var(--rose-deep);transform:translateY(-2px);box-shadow:0 8px 24px rgba(107,79,58,.25)}
+.btn-outline{background:transparent;color:var(--brown);border:1.5px solid var(--brown);padding:12px 28px}
+.btn-outline:hover{background:var(--brown);color:var(--cream)}
+.btn-wa{background:#25D366;color:#fff;padding:13px 28px}
+.btn-wa:hover{background:#1ebe5d;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.btn-sm{padding:8px 14px;font-size:10px;letter-spacing:1px}
+.btn-gofood{background:var(--gofood);color:#fff;padding:8px 14px;font-size:10px;letter-spacing:1px}
+.btn-gofood:hover{background:#d43e20;transform:translateY(-1px)}
+.btn-shopee{background:var(--shopee);color:#fff;padding:8px 14px;font-size:10px;letter-spacing:1px}
+.btn-shopee:hover{background:#d94d1f;transform:translateY(-1px)}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:100px 56px 80px;gap:60px;background:linear-gradient(160deg,#fdf9f5 0%,#f8ede0 45%,#f0ddd0 100%)}
+.hero-content h1{font-family:'Cormorant Garamond',serif;font-size:68px;font-weight:700;color:var(--brown-dark);line-height:1.05;margin-bottom:24px}
+.hero-content h1 em{color:var(--rose-deep);font-style:italic}
+.hero-content p{font-size:16px;color:var(--text-light);line-height:1.9;margin-bottom:36px;max-width:460px;font-weight:300}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-visual{display:flex;justify-content:center;align-items:center;position:relative}
+
+/* BIG HERO ORB — 2× larger */
+.hero-orb{width:520px;height:520px;border-radius:55% 45% 60% 40% / 45% 55% 45% 55%;background:linear-gradient(135deg,#f0d9ca,#e0c0b0,#d4a5a5);display:flex;align-items:center;justify-content:center;box-shadow:0 40px 100px rgba(180,120,120,.28);overflow:hidden;flex-shrink:0}
+.hero-orb-inner{text-align:center;animation:floatY 4s ease-in-out infinite;padding:20px}
+.hero-orb-inner .orb-emoji{font-size:160px;display:block;line-height:1}
+.hero-orb-inner .orb-img{width:320px;height:320px;border-radius:50%;object-fit:cover}
+.hero-orb-inner video,.hero-orb-inner img.hero-gif{width:380px;height:380px;border-radius:50%;object-fit:cover}
+.hero-orb-inner .orb-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--brown);margin-top:10px;font-style:italic}
+.hero-orb-inner .orb-price{font-size:13px;color:var(--rose-deep);margin-top:4px;letter-spacing:1px}
+.hero-badge{position:absolute;background:#fff;padding:14px 18px;box-shadow:0 8px 28px rgba(107,79,58,.12);border-left:3px solid var(--dusty-rose)}
+.hero-badge .b-sub{font-size:10px;color:var(--rose-deep);letter-spacing:2px;text-transform:uppercase}
+.hero-badge .b-main{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--brown-dark);font-weight:700}
+.hero-badge-ig{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)!important;border-left:none!important;cursor:pointer;text-decoration:none;display:block}
+.hero-badge-ig .b-sub,.hero-badge-ig .b-main{color:#fff!important}
+.hero-badge-ig:hover{transform:scale(1.04);box-shadow:0 12px 36px rgba(131,58,180,.3)}
+
+/* SECTION */
+.section-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--rose-deep)}
+.deco-line{width:48px;height:1px;background:var(--dusty-rose);display:inline-block;vertical-align:middle}
+.label-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px}
+.label-row-left{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.section-center{text-align:center;margin-bottom:56px}
+.section-center h2{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:700;color:var(--brown-dark);margin-top:8px}
+.section-center h2 em{color:var(--rose-deep);font-style:italic}
+.section-center p{font-size:15px;color:var(--text-light);max-width:460px;margin:12px auto 0;font-weight:300;line-height:1.8}
+
+/* MENU */
+#menu{padding:90px 56px;background:var(--cream)}
+.menu-filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.filter-btn{background:transparent;border:1.5px solid var(--warm-nude);padding:8px 20px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;color:var(--text-light)}
+.filter-btn.active{background:var(--brown);border-color:var(--brown);color:#fff}
+#products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1080px;margin:40px auto 0}
+.product-card{background:#fff;border:1px solid rgba(212,165,165,.2);transition:all .4s;overflow:hidden}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(107,79,58,.12)}
+.product-card:hover .card-actions{opacity:1;transform:translateY(0)}
+.card-img{height:220px;background:linear-gradient(135deg,#f8ede0,#ecd5c0);display:flex;align-items:center;justify-content:center;font-size:80px;position:relative;overflow:hidden}
+.card-img img,.card-img video{width:100%;height:100%;object-fit:cover}
+.card-stock-badge{position:absolute;top:12px;right:12px;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;font-family:'DM Sans',sans-serif;font-weight:500}
+.card-body{padding:20px}
+.card-body h3{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--brown-dark);margin-bottom:6px;font-weight:700}
+.card-desc{font-size:13px;color:var(--text-light);line-height:1.7;margin-bottom:8px;font-weight:300}
+.card-note{font-size:11px;color:#b5967a;margin-bottom:12px;font-style:italic}
+.card-price{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--rose-deep);margin-bottom:14px}
+.card-actions{opacity:0;transform:translateY(8px);transition:all .3s;display:flex;flex-wrap:wrap;gap:7px}
+.btn-add-cart{background:var(--brown);color:#fff;border:none;padding:8px 14px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:5px}
+.btn-add-cart:hover{background:var(--rose-deep)}
+
+/* CART PANEL */
+#cart-panel{position:fixed;top:0;right:-480px;width:480px;height:100vh;background:#fff;z-index:800;box-shadow:-8px 0 48px rgba(61,42,30,.15);transition:right .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
+#cart-panel.open{right:0}
+.cart-overlay{position:fixed;inset:0;background:rgba(61,42,30,.4);z-index:799;opacity:0;pointer-events:none;transition:opacity .4s}
+.cart-overlay.open{opacity:1;pointer-events:auto}
+.cart-header{padding:24px 28px;border-bottom:1px solid rgba(212,165,165,.2);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.cart-header h2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--brown-dark)}
+.cart-close{background:transparent;border:none;font-size:22px;cursor:pointer;color:var(--text-light);line-height:1;padding:4px}
+.cart-close:hover{color:var(--brown-dark)}
+.cart-body{flex:1;overflow-y:auto;padding:20px 28px}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--text-light)}
+.cart-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(212,165,165,.15)}
+.cart-item-img{width:56px;height:56px;border-radius:2px;object-fit:cover;background:linear-gradient(135deg,#f8ede0,#ecd5c0);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;overflow:hidden}
+.cart-item-img img{width:100%;height:100%;object-fit:cover}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--brown-dark);margin-bottom:3px}
+.cart-item-price{font-size:13px;color:var(--rose-deep);font-weight:500}
+.qty-ctrl{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty-btn{width:26px;height:26px;border:1.5px solid rgba(212,165,165,.4);background:transparent;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--brown)}
+.qty-btn:hover{background:var(--cream-dark);border-color:var(--dusty-rose)}
+.qty-num{font-size:14px;font-weight:600;color:var(--brown-dark);min-width:20px;text-align:center}
+.cart-remove{background:transparent;border:none;cursor:pointer;color:#c4856a;font-size:18px;padding:4px;line-height:1;transition:opacity .2s}
+.cart-remove:hover{opacity:.7}
+.cart-footer{padding:20px 28px;border-top:1px solid rgba(212,165,165,.2);flex-shrink:0;background:#fff}
+.cart-delivery{margin-bottom:16px}
+.cart-delivery label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose-deep);display:block;margin-bottom:7px}
+.cart-input{width:100%;padding:10px 14px;border:1.5px solid rgba(212,165,165,.35);background:var(--cream);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border .2s;margin-bottom:10px}
+.cart-input:focus{border-color:var(--dusty-rose)}
+.cart-totals{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding:14px;background:var(--cream-dark)}
+.cart-totals .ct-label{font-size:12px;color:var(--text-light);letter-spacing:1px;text-transform:uppercase}
+.cart-totals .ct-val{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--rose-deep)}
+
+/* ORDER */
+#order{padding:90px 56px;background:var(--cream-dark)}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1000px;margin:0 auto 56px}
+.step-card{background:#fff;padding:32px;border:1px solid rgba(212,165,165,.25);text-align:center;transition:all .3s;position:relative}
+.step-card:hover{border-color:var(--dusty-rose);box-shadow:0 8px 32px rgba(180,120,120,.1)}
+.step-num{position:absolute;top:14px;right:16px;font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:rgba(212,165,165,.25);line-height:1}
+.step-icon{font-size:36px;margin-bottom:16px}
+.step-card h3{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--brown-dark);margin-bottom:10px;font-weight:700}
+.step-card p{font-size:13px;color:var(--text-light);line-height:1.7;font-weight:300}
+.zones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.zone-badge{display:inline-flex;align-items:center;gap:6px;background:var(--cream-dark);color:var(--brown);padding:6px 16px;font-size:12px;border:1px solid var(--warm-nude)}
+
+/* LOCATION */
+#location{padding:90px 56px;background:var(--cream)}
+.location-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.location-grid h2{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--brown-dark);margin-bottom:24px;line-height:1.2}
+.location-grid h2 em{color:var(--rose-deep)}
+.info-pill{background:var(--cream-dark);border:1px solid var(--warm-nude);padding:12px 18px;display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.info-pill .pill-ico{font-size:18px;margin-top:2px}
+.info-pill .pill-label{font-size:10px;color:var(--rose-deep);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
+.info-pill .pill-val{font-size:13px;color:var(--text)}
+.map-wrap{border-radius:2px;overflow:hidden;box-shadow:0 12px 48px rgba(107,79,58,.12);border:1px solid rgba(212,165,165,.2)}
+.map-wrap iframe{width:100%;height:400px;border:none;filter:sepia(15%) saturate(85%);display:block}
+
+/* TESTIMONIALS */
+#testimonials{padding:90px 56px;background:var(--cream-dark)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:0 auto}
+.testi-card{background:#fff;border-left:3px solid var(--dusty-rose);padding:28px}
+.testi-stars{color:var(--dusty-rose);font-size:16px;letter-spacing:2px;margin-bottom:14px}
+.testi-text{font-size:14px;color:var(--text);line-height:1.85;font-style:italic;margin-bottom:20px;font-weight:300}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--warm-nude),var(--dusty-rose));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;color:#fff;font-weight:700;font-size:18px;flex-shrink:0}
+.testi-name{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--brown-dark);font-weight:700}
+.testi-loc{font-size:11px;color:var(--text-light)}
+
+/* CTA */
+#cta{padding:80px 56px;background:linear-gradient(135deg,var(--dusty-rose),#c4856a,var(--brown));text-align:center}
+#cta h2{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:#fff;margin-bottom:12px}
+#cta p{font-size:16px;color:rgba(255,255,255,.85);margin-bottom:36px;font-weight:300}
+#cta .cta-note{margin-top:20px;font-size:13px;color:rgba(255,255,255,.65);font-weight:300}
+
+/* FOOTER */
+footer{padding:48px 56px;background:var(--brown-dark);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .fb-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#fdf9f5}
+.footer-brand p{font-size:13px;color:#9a7060;line-height:1.8;font-weight:300;max-width:240px;margin-top:12px}
+.footer-col-title{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dusty-rose);margin-bottom:18px}
+.footer-col div{font-size:13px;color:#9a7060;margin-bottom:10px;display:block;font-weight:300}
+.footer-bottom{padding:16px 56px;background:var(--brown-dark);border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between}
+.footer-bottom span{font-size:11px;color:#6a5040;font-weight:300}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);z-index:999;color:#fff;padding:12px 24px;font-family:'DM Sans',sans-serif;font-size:13px;box-shadow:0 8px 32px rgba(0,0,0,.15);pointer-events:none;transition:all .35s;opacity:0;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{background:var(--sage-dark)}
+.toast.info{background:var(--brown-light)}
+
+/* ANIMATIONS */
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeInUp .9s ease both}
+.r1{animation-delay:.1s}.r2{animation-delay:.3s}.r3{animation-delay:.5s}.r4{animation-delay:.7s}
+.empty-menu{text-align:center;padding:60px;color:var(--text-light);grid-column:1/-1}
+
+/* VIDEO HERO UPLOAD notice */
+.hero-media-hint{font-size:11px;color:var(--text-light);text-align:center;margin-top:6px;font-style:italic}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">
+    <span style="font-size:24px">🥐</span>
+    <div><div class="bn">Baiyo Bakery</div><div class="bs">Artisan · Ciputat</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#location">Lokasi</a>
+    <a href="#order">Cara Pesan</a>
+    <a href="#testimonials">Review</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-nav-btn" onclick="openCart()">
+      🛒 Keranjang
+      <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+    </button>
+    <button class="btn btn-wa btn-sm" onclick="openWA()">💬 WhatsApp</button>
+  </div>
+</nav>
+
+<!-- CART PANEL OVERLAY -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+<!-- CART PANEL -->
+<div id="cart-panel">
+  <div class="cart-header">
+    <h2>🛒 Keranjang</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="cart-empty"><div style="font-size:48px;margin-bottom:16px">🧺</div><div>Keranjang masih kosong</div><div style="font-size:12px;margin-top:8px;color:var(--text-light)">Tambahkan produk dari menu di bawah</div></div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-delivery">
+      <label>Tanggal Pesanan</label>
+      <input class="cart-input" id="cart-date" type="date" />
+      <label>Jam Ambil / Antar</label>
+      <input class="cart-input" id="cart-time" type="time" />
+      <label>Alamat Pengiriman</label>
+      <textarea class="cart-input" id="cart-address" rows="2" placeholder="Isi alamat lengkap jika ingin dikirim, atau tulis 'Ambil langsung'"></textarea>
+      <label>Catatan Tambahan</label>
+      <input class="cart-input" id="cart-note" type="text" placeholder="cth: Jangan terlalu manis, tanpa topping..."/>
+    </div>
+    <div class="cart-totals">
+      <div><div class="ct-label">Total Item</div><div style="font-size:14px;color:var(--brown);font-weight:600" id="cart-total-qty">0 item</div></div>
+      <div style="text-align:right"><div class="ct-label">Estimasi Total</div><div class="ct-val" id="cart-total-price">Rp 0</div></div>
+    </div>
+    <button class="btn btn-wa" style="width:100%;justify-content:center;font-size:13px;padding:15px" onclick="sendCartWA()">
+      <span style="font-size:18px">💬</span> Kirim Pesanan via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="label-row-left fade-in r1">
+      <span class="deco-line"></span>
+      <span class="section-label">Homemade · Artisan Bakery</span>
+    </div>
+    <h1 class="fade-in r2">
+      Kue Soes<br>
+      <em>Terlezat,</em><br>
+      Dibuat dengan Hati
+    </h1>
+    <p class="fade-in r3">Setiap kue dibuat segar setiap hari dengan bahan pilihan terbaik. Nikmati kelembutan Kue Soes homemade Baiyo — langsung dari dapur kami ke tangan Anda.</p>
+    <div class="hero-btns fade-in r4">
+      <button class="btn btn-wa" onclick="openWA('Halo Baiyo Bakery! Saya mau pesan Kue Soes. Bisa info ketersediaan hari ini?')">
+        <span style="font-size:16px">💬</span> Pesan via WhatsApp
+      </button>
+      <button class="btn btn-outline" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Lihat Menu</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-orb">
+      <div class="hero-orb-inner" id="hero-orb-inner">
+        <span class="orb-emoji" id="hero-emoji">🍮</span>
+        <div class="orb-name" id="hero-orb-name">Kue Soes Classic</div>
+        <div class="orb-price" id="hero-orb-price">Rp 25.000</div>
+      </div>
+    </div>
+    <div class="hero-badge" style="top:24px;right:-10px">
+      <div class="b-sub">Fresh Daily</div>
+      <div class="b-main">Dipanggang Pagi</div>
+    </div>
+    <!-- Instagram badge — direct link -->
+    <a href="https://instagram.com/baiyo_bakery" target="_blank" rel="noopener" class="hero-badge hero-badge-ig" style="bottom:36px;left:-10px;transition:all .3s">
+      <div class="b-sub">Follow Kami</div>
+      <div class="b-main">@baiyo_bakery</div>
+    </a>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-center">
+    <div class="label-row">
+      <span class="deco-line"></span>
+      <span class="section-label">Menu Pilihan</span>
+      <span class="deco-line"></span>
+    </div>
+    <h2>Koleksi <em>Artisan</em> Kami</h2>
+    <p>Dibuat dari bahan pilihan, siap diambil atau dikirim via kurir instan</p>
+    <div class="menu-filters" id="menu-filters">
+      <button class="filter-btn active" onclick="filterMenu(this,'all')">📋 Semua</button>
+    </div>
+  </div>
+  <div id="products-grid"></div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section id="order">
+  <div class="section-center">
+    <div class="label-row">
+      <span class="deco-line"></span>
+      <span class="section-label">Cara Pesan</span>
+      <span class="deco-line"></span>
+    </div>
+    <h2>Mudah &amp; <em>Cepat</em></h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card"><span class="step-num">01</span><div class="step-icon">🛒</div><h3>Pilih Produk</h3><p>Tambahkan produk ke keranjang, pilih sebanyak yang Anda mau</p></div>
+    <div class="step-card"><span class="step-num">02</span><div class="step-icon">📝</div><h3>Isi Detail</h3><p>Masukkan tanggal, jam, dan alamat pengiriman di keranjang</p></div>
+    <div class="step-card"><span class="step-num">03</span><div class="step-icon">💬</div><h3>Kirim WA</h3><p>Klik "Kirim via WhatsApp" — semua pesanan terkirim sekaligus</p></div>
+    <div class="step-card"><span class="step-num">04</span><div class="step-icon">🛵</div><h3>Ambil / Kirim</h3><p>Ambil langsung atau kami bantu via Ojek Online Instant Courier</p></div>
+  </div>
+  <div style="max-width:700px;margin:0 auto;text-align:center">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--brown-dark);margin-bottom:8px">Area Layanan</h3>
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:24px;font-weight:300">Kami melayani pengiriman ke area berikut via Ojek Online (Instant Courier)</p>
+    <div class="zones">
+      <div class="zone-badge">🏠 Ambil di Lokasi</div>
+      <div class="zone-badge">🛵 Ojek Online Instan</div>
+      <div class="zone-badge">📍 Jakarta Selatan</div>
+      <div class="zone-badge">📍 Tangerang Selatan</div>
+    </div>
+    <p style="font-size:12px;color:var(--text-light);font-style:italic;font-weight:300">*Di luar area, pengiriman dapat dibicarakan lebih lanjut via WhatsApp</p>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="location-grid">
+    <div>
+      <div class="label-row-left">
+        <span class="deco-line"></span>
+        <span class="section-label">Lokasi Kami</span>
+      </div>
+      <h2>Temukan Kami di <em>Ciputat</em></h2>
+      <div class="info-pill"><span class="pill-ico">📍</span><div><div class="pill-label">Alamat</div><div class="pill-val">Jl. Teratai Kav. 685, Komplek Bukit Nusa Indah, Serua, Ciputat, Tangerang Selatan 15414</div></div></div>
+      <div class="info-pill"><span class="pill-ico">⏰</span><div><div class="pill-label">Jam Buka</div><div class="pill-val">Senin – Minggu, 07.00 – 20.00 WIB</div></div></div>
+      <div class="info-pill"><span class="pill-ico">📱</span><div><div class="pill-label">WhatsApp</div><div class="pill-val">+62 813-9886-8482</div></div></div>
+      <div class="info-pill"><span class="pill-ico">📸</span><div><div class="pill-label">Instagram</div><div class="pill-val"><a href="https://instagram.com/baiyo_bakery" target="_blank" style="color:var(--rose-deep)">@baiyo_bakery</a></div></div></div>
+      <div class="zones" style="justify-content:flex-start;margin-top:20px">
+        <div class="zone-badge">🏠 Ambil di Lokasi</div>
+        <div class="zone-badge">🛵 Ojek Instan</div>
+        <div class="zone-badge">📍 Jaksel</div>
+        <div class="zone-badge">📍 Tangsel</div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+        <button class="btn btn-wa" onclick="openWA()">💬 Chat Sekarang</button>
+        <button class="btn btn-outline" onclick="window.open('https://maps.google.com/?q=Jl+Teratai+Kav+685+Bukit+Nusa+Indah+Serua+Ciputat+Tangerang+Selatan','_blank')">🗺 Buka Maps</button>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.5!2d106.7103!3d-6.3097!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2c69e5003db5f9ed%3A0x3d79ce693d06ce0d!2sPerum%20Bukit%20Nusa%20Indah!5e0!3m2!1sid!2sid!4v1700000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi Baiyo Bakery"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-center">
+    <div class="label-row">
+      <span class="deco-line"></span>
+      <span class="section-label">Pelanggan Kami</span>
+      <span class="deco-line"></span>
+    </div>
+    <h2>Apa Kata <em>Mereka</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Kue Soes Baiyo benar-benar beda! Kulitnya renyah, krimnya lembut dan pas manisnya. Selalu jadi pilihan untuk acara keluarga."</p><div class="testi-author"><div class="testi-avatar">S</div><div><div class="testi-name">Sari W.</div><div class="testi-loc">Ciputat, Tangerang Selatan</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Pesan via WA sangat mudah dan responnya cepat. Dikirim pakai ojek online, sampai masih fresh! Soes Coklatnya juara."</p><div class="testi-author"><div class="testi-avatar">D</div><div><div class="testi-name">Dimas R.</div><div class="testi-loc">Jakarta Selatan</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Sudah langganan berbulan-bulan. Kualitasnya konsisten, porsinya generous, dan harganya sangat terjangkau untuk kualitas sebagus ini."</p><div class="testi-author"><div class="testi-avatar">R</div><div><div class="testi-name">Rina M.</div><div class="testi-loc">Tangerang Selatan</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2>Siap Memesan Sekarang?</h2>
+  <p>Pilih produk, tambah ke keranjang, dan kirim semua pesanan sekaligus lewat WhatsApp 💕</p>
+  <button class="btn btn-wa" style="margin:0 auto;font-size:14px;padding:16px 48px;box-shadow:0 8px 32px rgba(0,0,0,.2)" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+    <span style="font-size:20px">🛒</span> Mulai Pilih Menu
+  </button>
+  <p class="cta-note">+62 813-9886-8482 · Buka 07.00–20.00 WIB</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span style="font-size:22px">🥐</span><span class="fb-name">Baiyo Bakery</span></div>
+    <p>Kue Soes homemade artisan dari Ciputat, Tangerang Selatan. Dibuat dengan cinta setiap hari.</p>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-title">Menu</div>
+    <div id="footer-menu-items"></div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-title">Info</div>
+    <div>Cara Pesan</div><div>Area Pengiriman</div><div><a href="https://instagram.com/baiyo_bakery" target="_blank" style="color:#9a7060;text-decoration:none">Instagram</a></div><div>WhatsApp</div>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-title">Kontak</div>
+    <div>@baiyo_bakery</div><div>+62 813-9886-8482</div><div>07.00–20.00 WIB</div><div>Ciputat, Tangsel</div>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Baiyo Bakery · All rights reserved</span>
+  <span>Jl. Teratai Kav. 685, Bukit Nusa Indah, Ciputat 15414</span>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONSTANTS ──────────────────────────────────────────────
+const STORAGE_KEY = 'baiyo_products_v3';
+const WA_NUMBER   = '6281398868482';
+const CAT_EMOJI   = {soes:'🍮',roti:'🥐',kue:'🍰',minuman:'☕',lainnya:'✨'};
+const STOCK_COLORS= {
+  tersedia:   {bg:'#7a927022',color:'#7a9270',border:'#7a927044'},
+  habis:      {bg:'#c4856a22',color:'#c4856a',border:'#c4856a44'},
+  'pre-order':{bg:'#b5967a22',color:'#b5967a',border:'#b5967a44'},
+  limited:    {bg:'#8a6f5822',color:'#8a6f58',border:'#8a6f5844'},
+};
+
+// GoFood & ShopeeFood links — update with actual store links
+const GOFOOD_LINK  = 'https://gofood.co.id/';
+const SHOPEE_LINK  = 'https://shopee.co.id/';
+
+const DEFAULT_PRODUCTS = [
+  {id:'1',name:'Kue Soes Classic',    desc:'Choux ringan berisi krim vanilla segar, tekstur sempurna', price:25000,category:'soes',  stock:'tersedia', note:'Best seller harian', image:null,createdAt:1},
+  {id:'2',name:'Soes Cokelat Belgia', desc:'Ganache cokelat belgia premium, intens dan lembut',        price:30000,category:'soes',  stock:'tersedia', note:'Bahan impor',        image:null,createdAt:2},
+  {id:'3',name:'Soes Matcha Kyoto',   desc:'Teh hijau Jepang premium dengan krim lembut',              price:32000,category:'soes',  stock:'tersedia', note:'Weekend only',       image:null,createdAt:3},
+  {id:'4',name:'Croissant Mentega',   desc:'Berlapis-lapis, renyah di luar lembut di dalam',           price:22000,category:'roti',  stock:'tersedia', note:'',                   image:null,createdAt:4},
+  {id:'5',name:'Éclair Karamel Asin', desc:'Éclair panjang dengan glaze karamel asin premium',         price:28000,category:'soes',  stock:'limited',  note:'Limited setiap hari',image:null,createdAt:5},
+  {id:'6',name:'Tart Buah Segar',     desc:'Kulit pastry renyah, custard lembut & buah musiman',       price:35000,category:'kue',   stock:'tersedia', note:'',                   image:null,createdAt:6},
+];
+
+// ── STATE ──────────────────────────────────────────────────
+let products   = [];
+let cart       = [];   // [{id, name, price, qty, image, category}]
+let menuFilter_= 'all';
+
+// ── STORAGE ────────────────────────────────────────────────
+function saveProducts(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(products))}catch(e){} }
+function loadProducts(){
+  try{ const r=localStorage.getItem(STORAGE_KEY); if(r) return JSON.parse(r); }catch(e){}
+  return null;
+}
+
+// ── INIT ───────────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  products = loadProducts() || DEFAULT_PRODUCTS;
+  renderAll();
+  window.addEventListener('scroll',()=>{
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY>60);
+  });
+});
+
+function renderAll(){
+  renderMenuFilters();
+  renderProductGrid();
+  renderHeroOrb();
+  renderFooterMenu();
+}
+
+// ── FORMAT ─────────────────────────────────────────────────
+function fmt(n){ return 'Rp '+Number(n).toLocaleString('id-ID'); }
+
+// ── WHATSAPP ───────────────────────────────────────────────
+function openWA(msg){
+  window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg||'Halo Baiyo Bakery! Saya ingin bertanya. Bisa bantu?'),'_blank');
+}
+
+// ── TOAST ──────────────────────────────────────────────────
+let _tt;
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast '+type+' show';
+  clearTimeout(_tt); _tt=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ── HERO ───────────────────────────────────────────────────
+function renderHeroOrb(){
+  const p = products.find(x=>x.stock==='tersedia')||products[0];
+  if(!p) return;
+  const inner = document.getElementById('hero-orb-inner');
+  let mediaHtml='';
+  if(p.image){
+    // detect video vs image by data URL prefix
+    if(p.image.startsWith('data:video')){
+      mediaHtml=`<video autoplay loop muted playsinline src="${p.image}"></video>`;
+    } else if(p.image.toLowerCase().includes('gif') || p.isGif){
+      mediaHtml=`<img class="hero-gif" src="${p.image}" alt="${p.name}"/>`;
+    } else {
+      mediaHtml=`<img class="orb-img" src="${p.image}" alt="${p.name}"/>`;
+    }
+  } else {
+    mediaHtml=`<span class="orb-emoji">${CAT_EMOJI[p.category]||'🍮'}</span>`;
+  }
+  inner.innerHTML=`${mediaHtml}<div class="orb-name">${p.name}</div><div class="orb-price">${fmt(p.price)}</div>`;
+}
+
+// ── MENU FILTERS ───────────────────────────────────────────
+function filterMenu(btn,cat){
+  menuFilter_=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
+  renderProductGrid();
+}
+
+function renderMenuFilters(){
+  const cats=[...new Set(products.map(p=>p.category))];
+  const wrap=document.getElementById('menu-filters');
+  wrap.innerHTML=`<button class="filter-btn ${menuFilter_==='all'?'active':''}" onclick="filterMenu(this,'all')">📋 Semua</button>`;
+  cats.forEach(c=>{
+    const b=document.createElement('button');
+    b.className='filter-btn'+(menuFilter_===c?' active':'');
+    b.textContent=(CAT_EMOJI[c]||'📋')+' '+c.charAt(0).toUpperCase()+c.slice(1);
+    b.onclick=function(){filterMenu(this,c)};
+    wrap.appendChild(b);
+  });
+}
+
+// ── PRODUCT GRID ───────────────────────────────────────────
+function renderProductGrid(){
+  const grid=document.getElementById('products-grid');
+  const list=menuFilter_==='all'?products:products.filter(p=>p.category===menuFilter_);
+  if(!list.length){
+    grid.innerHTML='<div class="empty-menu"><div style="font-size:48px;margin-bottom:12px">🍮</div><div>Belum ada produk di kategori ini</div></div>';
+    return;
+  }
+  grid.innerHTML=list.map(p=>{
+    const s=STOCK_COLORS[p.stock]||STOCK_COLORS.tersedia;
+    let imgHtml;
+    if(p.image){
+      if(p.image.startsWith('data:video')){
+        imgHtml=`<video autoplay loop muted playsinline src="${p.image}" style="width:100%;height:100%;object-fit:cover"></video>`;
+      } else {
+        imgHtml=`<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover"/>`;
+      }
+    } else {
+      imgHtml=`<span>${CAT_EMOJI[p.category]||'✨'}</span>`;
+    }
+    const avail=p.stock!=='habis';
+    const noteHtml=p.note?`<div class="card-note">📌 ${p.note}</div>`:'';
+    const cartBtn=avail
+      ?`<button class="btn-add-cart" onclick="addToCart('${p.id}')">🛒 + Keranjang</button>`
+      :`<span style="font-size:11px;color:#c4856a;font-weight:500">Stok Habis</span>`;
+    const waBtn=avail
+      ?`<button class="btn btn-wa btn-sm" onclick="openWA('Halo Baiyo Bakery! Saya ingin memesan ${p.name} (${fmt(p.price)}). Apakah tersedia hari ini?')">💬 WA</button>`:'';
+    const goFoodBtn=avail
+      ?`<a href="${GOFOOD_LINK}" target="_blank" class="btn btn-gofood btn-sm">🟠 GoFood</a>`:'';
+    const shopeeBtn=avail
+      ?`<a href="${SHOPEE_LINK}" target="_blank" class="btn btn-shopee btn-sm">🛍 Shopee</a>`:'';
+    return `<div class="product-card">
+      <div class="card-img">${imgHtml}
+        <span class="card-stock-badge" style="background:${s.color}dd;color:#fff">${p.stock}</span>
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <div class="card-desc">${p.desc}</div>
+        ${noteHtml}
+        <div class="card-price">${fmt(p.price)}</div>
+        <div class="card-actions">
+          ${cartBtn}
+          ${waBtn}
+          ${goFoodBtn}
+          ${shopeeBtn}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderFooterMenu(){
+  const el=document.getElementById('footer-menu-items');
+  if(el) el.innerHTML=products.slice(0,4).map(p=>`<div>${p.name}</div>`).join('');
+}
+
+// ── CART ───────────────────────────────────────────────────
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  if(!p||p.stock==='habis') return;
+  const existing=cart.find(c=>c.id===id);
+  if(existing){ existing.qty++; }
+  else { cart.push({id,name:p.name,price:p.price,qty:1,image:p.image,category:p.category}); }
+  updateCartBadge();
+  renderCartBody();
+  showToast(`✓ ${p.name} ditambahkan ke keranjang`,'success');
+}
+
+function removeFromCart(id){
+  cart=cart.filter(c=>c.id!==id);
+  updateCartBadge();
+  renderCartBody();
+}
+
+function changeQty(id,delta){
+  const item=cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty=Math.max(1,item.qty+delta);
+  updateCartBadge();
+  renderCartBody();
+}
+
+function updateCartBadge(){
+  const total=cart.reduce((s,c)=>s+c.qty,0);
+  const badge=document.getElementById('cart-badge');
+  badge.textContent=total;
+  badge.style.display=total>0?'flex':'none';
+}
+
+function openCart(){
+  document.getElementById('cart-panel').classList.add('open');
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCart(){
+  document.getElementById('cart-panel').classList.remove('open');
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function renderCartBody(){
+  const body=document.getElementById('cart-body');
+  const footer=document.getElementById('cart-footer');
+  if(!cart.length){
+    body.innerHTML=`<div class="cart-empty"><div style="font-size:48px;margin-bottom:16px">🧺</div><div>Keranjang masih kosong</div><div style="font-size:12px;margin-top:8px;color:var(--text-light)">Tambahkan produk dari menu di bawah</div></div>`;
+    footer.style.display='none'; return;
+  }
+  footer.style.display='';
+  const totalQty=cart.reduce((s,c)=>s+c.qty,0);
+  const totalPrice=cart.reduce((s,c)=>s+c.qty*c.price,0);
+  body.innerHTML=cart.map(item=>{
+    let thumbHtml;
+    if(item.image && !item.image.startsWith('data:video')){
+      thumbHtml=`<div class="cart-item-img"><img src="${item.image}" alt="${item.name}"/></div>`;
+    } else {
+      thumbHtml=`<div class="cart-item-img">${CAT_EMOJI[item.category]||'✨'}</div>`;
+    }
+    return `<div class="cart-item">
+      ${thumbHtml}
+      <div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${fmt(item.price)} / pcs</div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+        </div>
+      </div>
+      <button class="cart-remove" onclick="removeFromCart('${item.id}')">✕</button>
+    </div>`;
+  }).join('');
+  document.getElementById('cart-total-qty').textContent=totalQty+' item';
+  document.getElementById('cart-total-price').textContent=fmt(totalPrice);
+}
+
+function sendCartWA(){
+  if(!cart.length){ showToast('Keranjang masih kosong!','info'); return; }
+  const date   = document.getElementById('cart-date').value;
+  const time   = document.getElementById('cart-time').value;
+  const address= document.getElementById('cart-address').value.trim();
+  const note   = document.getElementById('cart-note').value.trim();
+  const totalQty  = cart.reduce((s,c)=>s+c.qty,0);
+  const totalPrice= cart.reduce((s,c)=>s+c.qty*c.price,0);
+  const items = cart.map((c,i)=>`${i+1}. ${c.name} - ${c.qty} pcs (${fmt(c.qty*c.price)})`).join('\n');
+  let msg=`Halo Baiyo Bakery, saya ingin memesan:\n\n${items}\n\nTotal pesanan: ${totalQty} item\nEstimasi total: ${fmt(totalPrice)}\n`;
+  msg+=`untuk tanggal : ${date||'(belum diisi)'}\n`;
+  msg+=`jam           : ${time||'(belum diisi)'}\n`;
+  msg+=`alamat/kirim ke: ${address||'(ambil langsung)'}\n`;
+  if(note) msg+=`catatan: ${note}\n`;
+  msg+=`\nberapakah yang saya harus transfer?`;
+  openWA(msg);
+}
+
+// listen for product updates from admin (storage event)
+window.addEventListener('storage', e=>{
+  if(e.key===STORAGE_KEY){
+    products=JSON.parse(e.newValue)||DEFAULT_PRODUCTS;
+    renderAll();
+  }
+});
+</script>
+</body>
+</html>
